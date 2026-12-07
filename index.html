@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ashish Kumar — Digital Marketer</title>
+<meta name="description" content="Ashish Kumar — digital marketer for branding, social media, Meta Ads and campaigns that actually perform.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;700&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f3e9;
+    --ink:#1c1b1a;
+    --muted:#6b6862;
+    --line:#dcdacd;
+    --red:#e33529;
+    --red-dark:#b8231a;
+    --display:'Anton',Impact,'Arial Narrow',sans-serif;
+    --hand:'Caveat','Comic Sans MS',cursive;
+    --body:'Geist','Helvetica Neue',Helvetica,Arial,sans-serif;
+    --mono:'Geist Mono','SF Mono',Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;overflow-x:clip}
+  body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  ::selection{background:var(--red);color:var(--bg)}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+  .disp{font-family:var(--display);text-transform:uppercase;line-height:.95;font-weight:400}
+  .red{color:var(--red)}
+  .mono{font-family:var(--mono);font-size:13px;text-transform:uppercase;letter-spacing:.5px}
+  .bracket{font-family:var(--mono);font-size:13px;text-transform:uppercase;color:var(--red);letter-spacing:1px;display:inline-block;transition:letter-spacing .25s}
+  .bracket:hover{letter-spacing:3px}
+  .bracket::before{content:"[ "}.bracket::after{content:" ]"}
+
+  /* ---------- INTRO ---------- */
+  #intro{position:fixed;inset:0;z-index:200;background:#000;display:grid;place-items:center;overflow:hidden;transition:transform .9s cubic-bezier(.76,0,.24,1)}
+  #intro.out{transform:translateY(-100%)}
+  #intro .w{font-family:var(--display);color:var(--red);text-transform:uppercase;line-height:.85;font-size:min(38vw,62vh);white-space:nowrap;text-align:center}
+  #intro .w.small{font-size:min(18vw,40vh)}
+  #intro .skip{position:absolute;bottom:24px;right:24px;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:#888;background:none;border:0;cursor:pointer}
+  #intro .skip:hover{color:var(--bg)}
+  #intro .bar{position:absolute;left:0;bottom:0;height:4px;background:var(--red);width:0;transition:width .2s linear}
+  body.intro-on{overflow:hidden}
+
+  /* ---------- TOP BAR + MENU ---------- */
+  header.top{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;justify-content:space-between;align-items:center;padding:16px 24px;pointer-events:none}
+  header.top>*{pointer-events:auto}
+  .logo{font-family:var(--hand);font-weight:700;font-size:40px;color:var(--red);line-height:1;display:flex;align-items:flex-start;gap:2px}
+  .logo svg{width:16px;height:16px;margin-top:2px}
+  .burger{width:38px;height:24px;background:none;border:0;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;padding:4px 0}
+  .burger span{display:block;height:2px;background:var(--red);transition:transform .3s,opacity .3s}
+  body.menu-open .burger span:nth-child(1){transform:translateY(8px) rotate(45deg);background:var(--bg)}
+  body.menu-open .burger span:nth-child(2){opacity:0}
+  body.menu-open .burger span:nth-child(3){transform:translateY(-8px) rotate(-45deg);background:var(--bg)}
+  body.menu-open .logo{color:var(--bg)}
+  .menu{position:fixed;inset:0;z-index:55;background:var(--red);color:var(--bg);display:flex;flex-direction:column;justify-content:center;padding:80px 24px 40px;clip-path:circle(0 at calc(100% - 43px) 28px);transition:clip-path .7s cubic-bezier(.76,0,.24,1)}
+  body.menu-open .menu{clip-path:circle(150% at calc(100% - 43px) 28px)}
+  body.menu-open{overflow:hidden}
+  .menu nav{max-width:1200px;margin:0 auto;width:100%}
+  .menu a.big{display:flex;align-items:baseline;gap:18px;font-family:var(--display);font-size:clamp(48px,10vw,120px);text-transform:uppercase;line-height:1.02;transition:transform .3s,color .3s}
+  .menu a.big:hover{transform:translateX(16px);color:var(--ink)}
+  .menu a.big i{font-family:var(--mono);font-style:normal;font-size:14px}
+  .menu .socials{display:flex;gap:24px;flex-wrap:wrap;margin-top:40px;font-family:var(--mono);font-size:13px;text-transform:uppercase}
+
+  /* floating contact button */
+  .float{position:fixed;right:22px;bottom:22px;z-index:50;width:66px;height:66px;border-radius:16px;background:var(--red);display:grid;place-items:center;box-shadow:0 8px 20px rgba(227,53,41,.35);transform:rotate(-8deg);transition:transform .3s}
+  .float:hover{transform:rotate(0) scale(1.08)}
+  .float svg{width:34px;height:34px}
+
+  /* ---------- HERO ---------- */
+  .hero{min-height:100vh;position:relative;display:flex;align-items:center;justify-content:center;padding:100px 24px 40px;overflow:hidden}
+  .hello{position:absolute;left:24px;top:86px;font-size:clamp(70px,13vw,190px);color:var(--red);z-index:0}
+  .hero-me{position:relative;z-index:2;margin-top:auto}
+  .hero-me img{height:min(82vh,780px);width:auto;max-width:70vw;object-fit:contain;display:block;position:relative;z-index:2}
+  .hero{align-items:flex-end;padding-bottom:0}
+  .hero-me svg.doodle{position:absolute;z-index:1;pointer-events:none}
+  .d1{left:-22%;top:20%;width:40%}
+  .d2{right:-24%;top:8%;width:44%}
+  .d3{left:6%;top:-6%;width:30%}
+  .d4{right:-8%;bottom:4%;width:30%}
+  .doodle path{stroke-dasharray:1200;stroke-dashoffset:1200;animation:draw 2.2s ease forwards}
+  .d2 path{animation-delay:.3s}.d3 path{animation-delay:.6s}.d4 path{animation-delay:.9s}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  .hero-side{position:absolute;right:24px;bottom:120px;text-align:right;z-index:3;max-width:280px}
+  .hero-side .typed{font-family:var(--mono);font-size:13px;text-transform:uppercase}
+  .hero-side .typed::after{content:"";display:inline-block;width:2px;height:14px;background:var(--red);margin-left:3px;vertical-align:-2px;animation:blink 1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+  .hero-name{position:absolute;left:24px;bottom:48px;z-index:3;font-size:clamp(46px,7vw,96px);color:var(--red)}
+  .scroll-hint{position:absolute;bottom:14px;left:50%;transform:translateX(-50%);font-family:var(--mono);font-size:11px;text-transform:uppercase;color:var(--muted)}
+
+  /* ---------- HANDWRITTEN LINE ---------- */
+  .scrawl{padding:120px 0;position:relative;text-align:center}
+  .scrawl p{font-family:var(--hand);font-weight:500;color:var(--red);font-size:clamp(38px,5.6vw,76px);line-height:1.25;max-width:980px;margin:0 auto}
+  .scrawl .sig{display:block;margin-top:26px;font-size:clamp(28px,3.4vw,44px)}
+  .spark{position:absolute;color:var(--red);font-family:var(--hand);font-size:26px;opacity:.8}
+
+  /* ---------- PERSON + SERVICES ---------- */
+  .person{display:grid;grid-template-columns:1fr 1.25fr;gap:60px;padding:80px 0 140px}
+  .person .left{position:sticky;top:30vh;align-self:start;text-align:right}
+  .person h2{font-size:clamp(36px,4.6vw,60px);color:var(--red);margin-bottom:22px}
+  .person p{font-size:17px;max-width:420px;margin-left:auto;margin-bottom:22px}
+  .stack{display:flex;flex-direction:column}
+  .stack .disp{font-size:clamp(52px,7.4vw,104px);line-height:.98;transition:filter .2s,opacity .2s;will-change:filter}
+
+  /* ---------- SECTION HEADS ---------- */
+  .sec{padding:110px 0}
+  .sec-head{text-align:center;margin-bottom:70px}
+  .sec-head h2{font-size:clamp(44px,7vw,96px);color:var(--red)}
+  .sec-head h2 span{color:var(--ink)}
+  .sec-head .mono{display:block;margin-bottom:16px;color:var(--muted)}
+
+  /* ---------- WORK ---------- */
+  .board{position:relative;display:grid;grid-template-columns:repeat(12,1fr);gap:24px}
+  .card{position:relative;background:var(--red);color:var(--bg);border-radius:14px;padding:22px;min-height:340px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s}
+  .card::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 15%,rgba(255,255,255,.12),transparent 45%),repeating-linear-gradient(45deg,rgba(0,0,0,.05) 0 2px,transparent 2px 6px);pointer-events:none}
+  .card:hover{transform:rotate(0) translateY(-10px) scale(1.02)!important;box-shadow:0 24px 40px rgba(0,0,0,.25);z-index:5}
+  .card .cap{font-family:var(--mono);font-size:12px;line-height:1.45;max-width:220px;position:relative}
+  .card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,3.8vw,54px);line-height:.95;position:relative}
+  .card p{font-size:15px;opacity:.92;margin-top:10px;max-width:420px;position:relative}
+  .card .tags{font-family:var(--mono);font-size:11px;text-transform:uppercase;margin-top:16px;opacity:.85;position:relative}
+  .card .num{position:absolute;right:16px;top:12px;font-family:var(--display);font-size:90px;opacity:.18;line-height:1}
+  .card.dark{background:var(--ink)}
+  .card.c1{grid-column:1/6;transform:rotate(-4deg)}
+  .card.c2{grid-column:6/13;transform:rotate(3deg);margin-top:60px}
+  .card.c3{grid-column:2/8;transform:rotate(2deg);margin-top:-20px}
+  .card.c4{grid-column:8/13;transform:rotate(-3deg);margin-top:30px}
+
+  .pages{margin-top:110px}
+  .pages-head{display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;border-bottom:2px solid var(--ink);padding-bottom:18px;margin-bottom:8px}
+  .pages-head h3{font-size:clamp(34px,4.4vw,58px)}
+  .pages-head h3 span{color:var(--red)}
+  .pages-head .mono{color:var(--muted)}
+  .pgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:0 32px}
+  .pgroup{padding-top:26px}
+  .pgroup h4{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;color:var(--red);margin-bottom:10px;letter-spacing:.5px}
+  .pgroup li{list-style:none;display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px;font-weight:500}
+  .pgroup li em{font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+
+  /* ---------- EXPERIENCE ---------- */
+  .xp{border-top:2px solid var(--ink)}
+  .xp-item{border-bottom:1px solid var(--line)}
+  .xp-row{display:grid;grid-template-columns:200px 1fr auto;gap:24px;align-items:baseline;padding:26px 0;width:100%;background:none;border:0;cursor:pointer;text-align:left;color:inherit;font:inherit}
+  .xp-row .mono{color:var(--red)}
+  .xp-row h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(28px,3.6vw,46px);line-height:1}
+  .xp-row h3 small{display:block;font-family:var(--body);text-transform:none;font-size:16px;color:var(--muted);margin-top:8px}
+  .xp-row .tog{font-family:var(--mono);font-size:13px;color:var(--red)}
+  .xp-row .tog::after{content:"[ + ]"}
+  .xp-item.open .tog::after{content:"[ – ]"}
+  .xp-body{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}
+  .xp-item.open .xp-body{grid-template-rows:1fr}
+  .xp-body>div{overflow:hidden}
+  .xp-inner{padding:0 0 30px 224px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:26px}
+  .xp-inner h4{font-family:var(--mono);font-weight:500;font-size:12px;text-transform:uppercase;color:var(--red);margin-bottom:8px}
+  .xp-inner li{list-style:none;font-size:15px;color:var(--muted);padding:6px 0;border-top:1px dashed var(--line)}
+
+  /* ---------- SKILLS / EDU ---------- */
+  .cols4{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .col h3{font-size:30px;color:var(--red);margin-bottom:14px}
+  .col li{list-style:none;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .cols2{display:grid;grid-template-columns:1fr 1fr;gap:60px;margin-top:90px}
+  .cols2 h3{font-size:36px;margin-bottom:18px}
+  .cols2 h3 span{color:var(--red)}
+  .num-list li{list-style:none;display:grid;grid-template-columns:40px 1fr;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+  .num-list li i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--red);padding-top:3px}
+  .num-list li b{font-weight:600}
+  .num-list li span{color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  .faq{display:grid;grid-template-columns:1fr 1fr;gap:60px 80px}
+  .faq .n{font-family:var(--mono);font-size:13px;color:var(--red);display:block;margin-bottom:6px}
+  .faq h3{font-size:clamp(28px,3vw,40px);margin-bottom:12px}
+  .faq p{font-size:16px;color:var(--ink);max-width:460px}
+
+  /* ---------- HIRE BANNER ---------- */
+  .hire{position:relative;overflow:hidden;padding:40px 0 60px;margin-top:60px}
+  .hire .lines{font-family:var(--hand);font-size:clamp(46px,7vw,96px);line-height:1.05;white-space:nowrap;color:var(--ink);opacity:.9}
+  .hire .lines div{animation:slide 22s linear infinite}
+  .hire .lines div:nth-child(even){animation-direction:reverse}
+  @keyframes slide{from{transform:translateX(0)}to{transform:translateX(-30%)}}
+  .hire .stamp{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+  .hire .stamp a{pointer-events:auto;font-family:var(--display);text-transform:uppercase;color:var(--red);font-size:clamp(70px,13vw,190px);line-height:.9;text-align:center;transform:rotate(-6deg);text-shadow:4px 4px 0 var(--bg),-4px -4px 0 var(--bg),4px -4px 0 var(--bg),-4px 4px 0 var(--bg);transition:transform .3s}
+  .hire .stamp a:hover{transform:rotate(0) scale(1.04)}
+
+  /* ---------- FOOTER ---------- */
+  footer{padding:60px 0 0;overflow:hidden}
+  .ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px;align-items:start}
+  .ft .logo{font-size:56px}
+  .ft p{margin:14px 0 22px;font-size:16px}
+  .ft p a{border-bottom:1px solid var(--red)}
+  .ft .soc{display:flex;flex-wrap:wrap;gap:12px 26px;font-size:14px;text-transform:uppercase;font-weight:500}
+  .ft .soc a:hover,.idx a:hover{color:var(--red)}
+  .idx{display:flex;flex-direction:column;align-items:flex-end;gap:14px;font-size:15px;text-transform:uppercase;font-weight:500}
+  .idx a{display:flex;gap:12px;align-items:baseline;text-align:right}
+  .idx a i{font-style:normal;font-family:var(--mono);font-size:12px;color:var(--red)}
+  .totop{text-align:right;margin-bottom:30px}
+  .fbar{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:60px;padding:18px 0;font-family:var(--mono);font-size:12px;text-transform:uppercase;color:var(--muted)}
+  .giant{font-family:var(--display);text-transform:uppercase;font-size:17vw;line-height:.8;color:var(--ink);opacity:.06;white-space:nowrap;text-align:center;margin-bottom:-2vw;user-select:none}
+
+  /* ---------- reveal ---------- */
+  .rv{opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform .9s ease}
+  .rv.in{opacity:1;transform:none}
+  .card.rv{transform:translateY(60px) rotate(0)}
+  .card.c1.rv.in{transform:rotate(-4deg)}.card.c2.rv.in{transform:rotate(3deg)}.card.c3.rv.in{transform:rotate(2deg)}.card.c4.rv.in{transform:rotate(-3deg)}
+  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hire .lines div{animation:none}.doodle path{animation:none;stroke-dashoffset:0}}
+
+  /* ---------- responsive ---------- */
+  @media (max-width:900px){
+    .person{grid-template-columns:1fr;gap:40px}
+    .person .left{position:static;text-align:left}
+    .person p{margin-left:0}
+    .board{grid-template-columns:1fr;gap:34px}
+    .card.c1,.card.c2,.card.c3,.card.c4{grid-column:auto;margin-top:0}
+    .pgrid,.cols4{grid-template-columns:1fr 1fr}
+    .cols2,.faq{grid-template-columns:1fr}
+    .xp-row{grid-template-columns:1fr auto}
+    .xp-row .mono{grid-column:1/-1;margin-bottom:-14px}
+    .xp-inner{padding-left:0}
+    .ft{grid-template-columns:1fr}
+    .idx{align-items:flex-start}.idx a{flex-direction:row-reverse}
+    .totop{text-align:left}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 16px}
+    header.top{padding:14px 16px}
+    .hello{left:16px;top:80px}
+    .hero-name{left:16px;bottom:70px}
+    .hero-side{right:16px;bottom:30px}
+    .pgrid,.cols4{grid-template-columns:1fr}
+    .sec{padding:80px 0}
+    .float{width:56px;height:56px;right:16px;bottom:16px}
+  }
+</style>
+</head>
+<body class="intro-on">
+
+<!-- INTRO -->
+<div id="intro" aria-hidden="true">
+  <div class="w" id="introWord"></div>
+  <div class="bar" id="introBar"></div>
+  <button class="skip" id="introSkip">[ skip intro ]</button>
+</div>
+<script>
+  (function(){
+    const intro=document.getElementById('intro'),word=document.getElementById('introWord'),bar=document.getElementById('introBar');
+    const seq=[['HEY',380],["I'M",380],['ASHISH',700],['KUMAR',700],['I',260],['BUILD',300],['BRANDS',520],['RUN',300],['ADS',520],['MAKE',300],['REELS',520],['AND',280],['GET',280],['RESULTS.',900]];
+    let i=0,done=false,total=seq.reduce((a,s)=>a+s[1],0),el=0;
+    function finish(){if(done)return;done=true;intro.classList.add('out');document.body.classList.remove('intro-on');setTimeout(()=>intro.remove(),1000)}
+    function step(){if(done)return;if(i>=seq.length)return finish();const[t,ms]=seq[i++];word.textContent=t;word.className='w'+(t.length>5?' small':'');el+=ms;bar.style.width=(el/total*100)+'%';setTimeout(step,ms)}
+    document.getElementById('introSkip').addEventListener('click',finish);
+    intro.addEventListener('click',e=>{if(e.target===intro)finish()});
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();else step();
+  })();
+</script>
+
+<!-- TOP BAR -->
+<header class="top">
+  <a href="#top" class="logo">Ashish<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg></a>
+  <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+</header>
+<div class="menu" id="menu">
+  <nav>
+    <a class="big" href="#top"><i>01</i>Home</a>
+    <a class="big" href="#about"><i>02</i>About</a>
+    <a class="big" href="#work"><i>03</i>Work</a>
+    <a class="big" href="#experience"><i>04</i>Experience</a>
+    <a class="big" href="#contact"><i>05</i>Contact</a>
+    <div class="socials">
+      <a href="https://www.linkedin.com/in/ashish-potlia/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      <a href="https://www.instagram.com/9_one.0/" target="_blank" rel="noopener">Instagram ↗</a>
+      <a href="mailto:ashuashish4658@gmail.com">Mail ↗</a>
+      <a href="ASHISH KUMAR.pdf" download>Résumé ↓</a>
+    </div>
+  </nav>
+</div>
+
+<a href="mailto:ashuashish4658@gmail.com" class="float" aria-label="Email Ashish">
+  <svg viewBox="0 0 40 40" fill="none"><rect x="5" y="10" width="30" height="21" rx="3" fill="#f3f3e9"/><path d="M6 12l14 11 14-11" stroke="#e33529" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</a>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-me">
+    <svg class="doodle d1" viewBox="0 0 120 260" fill="none"><path d="M100 10 C40 40 90 80 40 110 S90 170 30 200 S70 240 20 255" stroke="#e33529" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="doodle d2" viewBox="0 0 140 300" fill="none"><path d="M20 20 C90 30 40 70 100 90 S30 140 110 170 S40 230 120 280 M60 40 C110 60 70 110 120 120" stroke="#e33529" stroke-width="4" stroke-linecap="round"/></svg>
+    <svg class="doodle d3" viewBox="0 0 120 120" fill="none"><path d="M60 10 L66 48 L104 54 L66 62 L60 104 L54 62 L16 54 L54 48 Z" stroke="#e33529" stroke-width="4" stroke-linejoin="round"/></svg>
+    <svg class="doodle d4" viewBox="0 0 120 120" fill="none"><path d="M10 60 C30 20 60 100 80 50 S110 40 112 70" stroke="#e33529" stroke-width="4" stroke-linecap="round"/></svg>
+    <img id="me" src="photo.png" alt="Ashish Kumar" onerror="if(!this.dataset.f){this.dataset.f=1;this.src='photo.jpg'}">
+  </div>
+  <h1 class="disp hero-name rv">Ashish<br>Kumar</h1>
+  <div class="hero-side">
+    <div class="typed" id="typed">a digital marketer</div>
+  </div>
+  <div class="scroll-hint">scroll ↓</div>
+</section>
+
+<!-- HANDWRITTEN LINE -->
+<section class="scrawl" id="about">
+  <span class="spark" style="left:8%;top:18%">✶</span>
+  <span class="spark" style="right:10%;top:30%">~</span>
+  <span class="spark" style="left:14%;bottom:16%">✕</span>
+  <span class="spark" style="right:16%;bottom:12%">✶</span>
+  <div class="wrap">
+    <p class="rv">“nobody remembers the brand that played it safe. so I don't. I make brands look sharp, sound like themselves and show up where their people scroll.”</p>
+    <span class="scrawl sig red rv" style="padding:0;font-family:var(--hand)">— me, every morning</span>
+  </div>
+</section>
+
+<!-- PERSON + SERVICES -->
+<section class="wrap person">
+  <div class="left rv">
+    <h2 class="disp">I'm your person<br>for brands that sell</h2>
+    <p>2+ years running social, branding and paid campaigns — now across <b>18 brand pages</b> at Square Yards, plus freelance clients on the side. Creative brief in the morning, CTR and cost-per-lead by evening. I care about both.</p>
+    <p>Backed by a PGDM and Google &amp; Meta certifications. Mediocre is not on the content calendar.</p>
+    <a href="#contact" class="bracket">put me to work</a>
+  </div>
+  <div class="stack" id="stack">
+    <div class="disp">Social media</div>
+    <div class="disp">Branding</div>
+    <div class="disp">Meta ads</div>
+    <div class="disp">Campaigns</div>
+    <div class="disp">Content</div>
+    <div class="disp">Copywriting</div>
+    <div class="disp">Reels</div>
+    <div class="disp">Lead gen</div>
+    <div class="disp">Analytics</div>
+  </div>
+</section>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">selected work</span><h2 class="disp">Work I'm super<br><span>proud of.</span></h2></div>
+    <div class="board">
+      <article class="card c1 rv">
+        <div class="cap">one brand family, many markets — making 18 pages sound like one voice?</div>
+        <span class="num">01</span>
+        <div>
+          <h3>Square Yards<br>brand &amp; campaigns</h3>
+          <p>Visual style, tone of voice and messaging across channels, plus festive, seasonal and lead-gen campaigns on Meta.</p>
+          <div class="tags">branding · meta ads · a/b testing · lead gen</div>
+        </div>
+      </article>
+      <article class="card c2 dark rv">
+        <div class="cap">calendars, reels, ad copy, reports — for clients who needed it yesterday.</div>
+        <span class="num">02</span>
+        <div>
+          <h3>Freelance social<br>for multiple clients</h3>
+          <p>Content strategy and monthly calendars, posts, reels and stories, paid social for leads, and regular performance reports. Since Mar 2024.</p>
+          <div class="tags">strategy · reels · paid social · reporting</div>
+        </div>
+      </article>
+      <article class="card c3 rv">
+        <div class="cap">walking into premium stores to see who's really on the shelf.</div>
+        <span class="num">03</span>
+        <div>
+          <h3>Patanjali Foods<br>market assessment</h3>
+          <p>Assessed product availability and visibility at premium destination stores and benchmarked positioning against competitors.</p>
+          <div class="tags">research · retail · competitor analysis</div>
+        </div>
+      </article>
+      <article class="card c4 dark rv">
+        <div class="cap">digital campaigns for a B2B mobility brand.</div>
+        <span class="num">04</span>
+        <div>
+          <h3>S G Corporate<br>Mobility</h3>
+          <p>Ran lead-generation campaigns and outreach while supporting sales and business development.</p>
+          <div class="tags">lead gen · market research · sales</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section class="sec" id="experience" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">where I've been</span><h2 class="disp">The <span>résumé bit.</span></h2></div>
+    <div class="xp">
+      <div class="xp-item open rv">
+        <button class="xp-row"><span class="mono">Jun 2025 — now</span><h3>Square Yards<small>Digital Marketing Executive</small></h3><span class="tog"></span></button>
+        <div class="xp-body"><div><div class="xp-inner">
+          <div><h4>Branding</h4><ul><li>Consistent brand identity across social — visual style, tone, messaging.</li><li>Brief designers and creators on posts, reels, banners and key visuals.</li><li>Benchmark positioning against competitors.</li><li>Storytelling content around offerings and values.</li></ul></div>
+          <div><h4>Campaigns</h4><ul><li>End-to-end campaigns: concept, brief, launch, review.</li><li>Meta ads: targeting, budgets, A/B testing creatives.</li><li>Festive, seasonal and trend-led campaigns.</li><li>Lead-gen tracked by CTR, CPL and conversions.</li></ul></div>
+          <div><h4>Social media</h4><ul><li>Create, schedule and publish with captions, hashtags and copy.</li><li>Community management across comments and DMs.</li><li>Analyse metrics to refine strategy.</li><li>Fold platform updates and trends into the plan.</li></ul></div>
+        </div></div></div>
+      </div>
+      <div class="xp-item rv">
+        <button class="xp-row"><span class="mono">May — Jul 2024</span><h3>S G Corporate Mobility<small>Sales &amp; Business Development Intern</small></h3><span class="tog"></span></button>
+        <div class="xp-body"><div><div class="xp-inner"><ul><li>Supported sales and BD for corporate mobility solutions.</li><li>Executed digital campaigns to generate leads.</li><li>Worked with cross-functional teams on sales targets.</li><li>Market research and client outreach.</li></ul></div></div></div>
+      </div>
+      <div class="xp-item rv">
+        <button class="xp-row"><span class="mono">Jan 2022 — Jan 2023</span><h3>AVM &amp; Associate<small>Business Development Executive &amp; Jr. Account Manager</small></h3><span class="tog"></span></button>
+        <div class="xp-body"><div><div class="xp-inner"><ul><li>Managed client relationships and daily communication.</li><li>Raised funds for events and collaborations.</li><li>Managed purchase and sales accounts.</li></ul></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS + EDU -->
+<section class="sec" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">the toolkit</span><h2 class="disp">What's in <span>the bag.</span></h2></div>
+    <div class="cols4">
+      <div class="col rv"><h3 class="disp">Strategy</h3><ul><li>Brand building</li><li>Campaign planning</li><li>Marketing strategy</li><li>Competitor analysis</li><li>Trend analysis</li></ul></div>
+      <div class="col rv"><h3 class="disp">Content</h3><ul><li>Content creation</li><li>Copywriting &amp; captions</li><li>Canva &amp; graphic design</li><li>Reels &amp; shorts editing</li><li>Planning &amp; scheduling</li><li>Hashtag research</li></ul></div>
+      <div class="col rv"><h3 class="disp">Performance</h3><ul><li>Meta Ads (FB &amp; IG)</li><li>LinkedIn marketing</li><li>Lead generation</li><li>SEO basics</li><li>Google Analytics</li><li>Excel</li></ul></div>
+      <div class="col rv"><h3 class="disp">People</h3><ul><li>Social media management</li><li>Community management</li><li>Client communication</li><li>Time management</li></ul></div>
+    </div>
+    <div class="cols2">
+      <div class="rv">
+        <h3 class="disp">Education &amp; <span>extras</span></h3>
+        <ul class="num-list">
+          <li><i>01</i><div><b>PGDM</b> <span>— Institute of Marketing and Management · 2023–2025</span></div></li>
+          <li><i>02</i><div><b>B.Com</b> <span>— School of Open Learning, University of Delhi · 2019–2022</span></div></li>
+          <li><i>03</i><div><b>CA-CPT</b> <span>— ICAI · 2017</span></div></li>
+          <li><i>04</i><div><b>Senior Secondary</b> <span>— Haryana Board · 2016–2017</span></div></li>
+          <li><i>05</i><div><b>WASME (World SME Day)</b> <span>— coordination member</span></div></li>
+          <li><i>06</i><div><b>Odisha Development Management Program</b> <span>— NGO member</span></div></li>
+          <li><i>07</i><div><b>Placement Cell, IMM</b> <span>— member</span></div></li>
+        </ul>
+      </div>
+      <div class="rv">
+        <h3 class="disp">Certified &amp; <span>awarded</span></h3>
+        <ul class="num-list">
+          <li><i>01</i><div><b>Meta Ads Certification</b></div></li>
+          <li><i>02</i><div><b>AI-Powered Performance Ads</b></div></li>
+          <li><i>03</i><div><b>Google Ads</b> <span>— Measurement, Display, Apps</span></div></li>
+          <li><i>04</i><div><b>Fundamentals of Digital Marketing</b> <span>— Google</span></div></li>
+          <li><i>05</i><div><b>Business Analytics with Excel</b></div></li>
+          <li><i>06</i><div><b>IT &amp; Soft Skills + 100 hrs IT Training</b> <span>— ICAI</span></div></li>
+          <li><i>07</i><div><b class="red">Best Promotion Leader Award</b> <span>— ICAI Chandigarh</span></div></li>
+          <li><i>08</i><div><b class="red">Certificate for Organising Conclave</b> <span>— IT Club, IMM</span></div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sec" id="faq" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv"><span class="mono">save us both an email</span><h2 class="disp">Before you <span>ask...</span></h2></div>
+    <div class="faq">
+      <div class="rv"><span class="n">01</span><h3 class="disp">So what do you actually do?</h3><p>I make brands look consistent, sound like themselves and grow online — brand voice, content calendars, reels, paid Meta campaigns and the reports that prove it worked.</p></div>
+      <div class="rv"><span class="n">02</span><h3 class="disp">Organic or paid?</h3><p>Both. Organic builds the brand people trust; paid puts it in front of the right ones. I plan them together so they don't fight each other.</p></div>
+      <div class="rv"><span class="n">03</span><h3 class="disp">How many brands can you juggle?</h3><p>Right now, 18 pages across real estate, interiors, finance and proptech — plus freelance clients. Juggling is the job.</p></div>
+      <div class="rv"><span class="n">04</span><h3 class="disp">Which platforms?</h3><p>Instagram, Facebook and LinkedIn, with Meta Ads Manager, Business Suite, Canva and Google Analytics doing the heavy lifting.</p></div>
+      <div class="rv"><span class="n">05</span><h3 class="disp">Do you take freelance work?</h3><p>Yes. Tell me about your brand and what's not working — I'll tell you honestly if I can fix it.</p></div>
+      <div class="rv"><span class="n">06</span><h3 class="disp">What are you still working on?</h3><p>Patience with slow-loading dashboards. Everything else, I learn fast and test faster.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIRE BANNER -->
+<section class="hire" id="contact">
+  <div class="lines" aria-hidden="true">
+    <div>let's make it loud · let's make it loud · let's make it loud · let's make it loud ·</div>
+    <div>brands that get remembered · brands that get remembered · brands that get remembered ·</div>
+    <div>let's make it loud · let's make it loud · let's make it loud · let's make it loud ·</div>
+    <div>brands that get remembered · brands that get remembered · brands that get remembered ·</div>
+  </div>
+  <div class="stamp"><a href="mailto:ashuashish4658@gmail.com">Hire<br>Ashish</a></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="totop"><a href="#top" class="bracket">back to top</a></div>
+    <div class="ft">
+      <div>
+        <div class="logo">Ashish<svg viewBox="0 0 20 20" fill="currentColor"><path d="M10 0l2.4 7.6L20 10l-7.6 2.4L10 20l-2.4-7.6L0 10l7.6-2.4z"/></svg></div>
+        <p>Better on a call than in an inbox.<br>Reach me at <a href="mailto:ashuashish4658@gmail.com">ashuashish4658@gmail.com</a> or <a href="tel:+919996916225">+91 99969 16225</a></p>
+        <div class="soc">
+          <a href="https://www.linkedin.com/in/ashish-potlia/" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://www.instagram.com/9_one.0/" target="_blank" rel="noopener">Instagram</a>
+          <a href="mailto:ashuashish4658@gmail.com">Mail</a>
+          <a href="ASHISH KUMAR.pdf" download>Résumé</a>
+        </div>
+      </div>
+      <div class="idx">
+        <a href="#about">About <i>01</i></a>
+        <a href="#work">Work <i>02</i></a>
+        <a href="#experience">Experience <i>03</i></a>
+        <a href="#faq">FAQ <i>04</i></a>
+      </div>
+      <div class="idx">
+        <a href="#work">Square Yards <i>05</i></a>
+        <a href="#work">Freelance social <i>06</i></a>
+        <a href="#work">Patanjali Foods <i>07</i></a>
+        <a href="#work">SG Mobility <i>08</i></a>
+      </div>
+    </div>
+    <div class="fbar"><span>made with chai, reels and too many tabs</span><span>© <span id="yr"></span> Ashish Kumar. All rights reserved.</span></div>
+  </div>
+  <div class="giant" aria-hidden="true">Make it loud</div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent=new Date().getFullYear();
+
+  // menu
+  const body=document.body;
+  document.getElementById('burger').addEventListener('click',()=>body.classList.toggle('menu-open'));
+  document.querySelectorAll('.menu a').forEach(a=>a.addEventListener('click',()=>body.classList.remove('menu-open')));
+
+  // typing line in hero
+  (function(){
+    const el=document.getElementById('typed');
+    const words=['a digital marketer','a brand builder','a meta ads person','a reel maker','a lead generator'];
+    let w=0,c=words[0].length,del=true;
+    function tick(){
+      if(del){c--;if(c<=0){del=false;w=(w+1)%words.length}}
+      else{c++;if(c>=words[w].length){del=true;el.textContent=words[w];return setTimeout(tick,1800)}}
+      el.textContent=words[w].slice(0,Math.max(c,0));
+      setTimeout(tick,del?40:80);
+    }
+    setTimeout(tick,2000);
+  })();
+
+  // experience accordions
+  document.querySelectorAll('.xp-row').forEach(b=>b.addEventListener('click',()=>b.parentElement.classList.toggle('open')));
+
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(r=>io.observe(r));
+
+  // service words: sharp in the middle of the screen, blurred away from it
+  (function(){
+    const items=[...document.querySelectorAll('#stack .disp')];
+    if(matchMedia('(prefers-reduced-motion: reduce)').matches||innerWidth<900)return;
+    let ticking=false;
+    function update(){
+      const mid=innerHeight/2;
+      items.forEach(it=>{
+        const r=it.getBoundingClientRect();
+        const d=Math.abs(r.top+r.height/2-mid)/mid;
+        const blur=Math.max(0,(d-.25)*10);
+        it.style.filter='blur('+blur.toFixed(1)+'px)';
+        it.style.opacity=Math.max(.25,1-d*.7).toFixed(2);
+      });
+      ticking=false;
+    }
+    addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+    addEventListener('resize',update);update();
+  })();
+</script>
+</body>
+</html>
